@@ -1,10 +1,8 @@
 name: Build APK
-
 on:
   push:
     branches: [ principal ]
   workflow_dispatch:
-
 jobs:
   build:
     runs-on: ubuntu-latest
