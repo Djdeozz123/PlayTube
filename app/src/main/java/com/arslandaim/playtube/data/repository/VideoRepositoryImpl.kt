@@ -64,7 +64,19 @@ class VideoRepositoryImpl @Inject constructor(
                 try {
                     val service = ServiceList.YouTube
                     val videoUrl = Constants.YouTube.VIDEO_URL_PREFIX + videoId
-                    val streamInfo = StreamInfo.getInfo(service, videoUrl)
+                    lateinit var streamInfo: StreamInfo
+var lastError: Exception? = null
+for (attempt in 1..3) {
+    try {
+        streamInfo = StreamInfo.getInfo(service, videoUrl)
+        break
+    } catch (e: Exception) {
+        lastError = e
+        if (attempt == 3) throw e
+        kotlinx.coroutines.delay(1000L * attempt)
+    }
+}
+val info = streamInfo!!
 
                     val isLive = streamInfo.streamType == StreamType.LIVE_STREAM || 
                                  streamInfo.streamType == StreamType.AUDIO_LIVE_STREAM ||
