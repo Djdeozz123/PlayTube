@@ -76,7 +76,7 @@ for (attempt in 1..3) {
         kotlinx.coroutines.delay(1000L * attempt)
     }
 }
-val info = streamInfo!!
+
 
                     val isLive = streamInfo.streamType == StreamType.LIVE_STREAM || 
                                  streamInfo.streamType == StreamType.AUDIO_LIVE_STREAM ||
