@@ -1042,18 +1042,8 @@ private fun PlayerContent(
                                     volumeOverlayVisible = true
                                     brightnessOverlayVisible = false
                                 },
-                                onLongPressStart = {
-                                    if (!isLive && !isSpeedBoostActive) {
-                                        onSetTemporarySpeedBoost(true)
-                                        isSpeedBoostActive = true
-                                    }
-                                },
-                                onLongPressEnd = {
-                                    if (isSpeedBoostActive) {
-                                        onSetTemporarySpeedBoost(false)
-                                        isSpeedBoostActive = false
-                                    }
-                                },
+                                onLongPressStart = { },
+onLongPressEnd = { },
                                 onDragEnd = { isDragging = false },
                                 onDragCancel = { isDragging = false }
                             ) {
