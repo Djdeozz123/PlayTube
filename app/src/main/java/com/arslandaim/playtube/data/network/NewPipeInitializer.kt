@@ -39,8 +39,8 @@ class NewPipeInitializer @Inject constructor(
                 withContext(Dispatchers.IO) {
                     NewPipe.init(
                         YouTubeDownloader(okHttpClient),
-                        Localization.DEFAULT,
-                        ContentCountry("US")
+                        Localization("es", "MX"),
+ContentCountry("MX")
                     )
 
                     val poTokenImpl = object : org.schabi.newpipe.extractor.services.youtube.PoTokenProvider {
