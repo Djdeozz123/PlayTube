@@ -78,11 +78,7 @@ fun VideoPlayerGestureDetector(
                                     if (isLeftSide) currentOnDoubleTapLeft() else currentOnDoubleTapRight()
                                     tapCount = 0
                                 } else {
-                                    longPressJob = launch {
-                                        delay(450L)
-                                        isLongPressActive = true
-                                        currentOnLongPressStart()
-                                    }
+                                    
 
                                     tapJob = launch {
                                         delay(doubleTapTimeout)
