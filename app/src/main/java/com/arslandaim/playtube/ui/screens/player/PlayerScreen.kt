@@ -1008,7 +1008,7 @@ private fun PlayerContent(
                                 onSwipeDown = {
                                     if (isLandscape) {
                                         val activity = context as? Activity
-                                        activity?.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+                                        activity?.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
                                     } else {
                                         onBack()
                                     }
