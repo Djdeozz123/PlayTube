@@ -125,7 +125,7 @@ fun VideoPlayerGestureDetector(
                             val screenHeight = size.height
                             val screenWidth = size.width
                             val dragPercentage = -dragAmount / screenHeight
-                            val sideMargin = screenWidth * 0.30f // 30% from each side
+                            val sideMargin = screenWidth * 0.40f // 30% from each side
                             
                             if (change.position.x < sideMargin) {
                                 currentOnVerticalSwipeLeft(dragPercentage)
@@ -136,7 +136,7 @@ fun VideoPlayerGestureDetector(
                     },
                     onDragEnd = {
                         val screenWidth = size.width
-                        val sideMargin = screenWidth * 0.30f
+                        val sideMargin = screenWidth * 0.40f
                         
                         // Only trigger minimize/maximize if the drag started in the center "dead zone"
                         // to avoid conflicts with volume/brightness adjustments on the sides.
