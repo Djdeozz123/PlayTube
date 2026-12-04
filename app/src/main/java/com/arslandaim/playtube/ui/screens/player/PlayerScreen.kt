@@ -1189,7 +1189,7 @@ onLongPressEnd = { },
                                     onToggleFullscreen = {
                                         val activity = context as? Activity
                                         if (isLandscape) {
-                                            activity?.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+                                            activity?.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
                                         } else {
                                             activity?.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
                                         }
