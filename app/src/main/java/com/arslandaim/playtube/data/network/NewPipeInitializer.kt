@@ -39,7 +39,7 @@ class NewPipeInitializer @Inject constructor(
                 withContext(Dispatchers.IO) {
                     NewPipe.init(
                         YouTubeDownloader(okHttpClient),
-                        Localization("es", "MX"),
+                        Localization("es", "419"),
 ContentCountry("MX")
                     )
 
