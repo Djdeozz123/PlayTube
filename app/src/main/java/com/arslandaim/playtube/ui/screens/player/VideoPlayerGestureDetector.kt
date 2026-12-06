@@ -36,6 +36,7 @@ fun VideoPlayerGestureDetector(
     content: @Composable () -> Unit,
 ) {
     val doubleTapTimeout = 300L
+        var wasVerticalDrag by remember { mutableStateOf(false) }
     
     val currentOnDoubleTapLeft by rememberUpdatedState(onDoubleTapLeft)
     val currentOnDoubleTapRight by rememberUpdatedState(onDoubleTapRight)
@@ -82,10 +83,11 @@ fun VideoPlayerGestureDetector(
 
                                     tapJob = launch {
                                         delay(doubleTapTimeout)
-                                        if (tapCount == 1 && !isLongPressActive) {
+                                        if (tapCount == 1 && !isLongPressActive && !wasVerticalDrag) {
                                             currentOnSingleTap()
                                         }
                                         tapCount = 0
+                                        wasVerticalDrag = false
                                     }
                                 }
                             }
@@ -108,6 +110,7 @@ fun VideoPlayerGestureDetector(
                 detectVerticalDragGestures(
                     onDragStart = { offset ->
                         totalDrag = 0f
+                        wasVerticalDrag = true
                         dragStartX = offset.x
                         if (areVolumeBrightnessGesturesEnabled) {
                             currentOnDragStart()
