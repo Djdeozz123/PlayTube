@@ -783,8 +783,10 @@ class PlayerViewModel @Inject constructor(
             else viewModelScope.launch { _snackbarMessage.emit(context.getString(R.string.connection_lost_waiting)) }
             scheduleRetry()
         } else {
-            _uiState.value = PlayerUiState.Error(PlayTubeError.fromThrowable(error))
-        }
+    lastFailedPosition = playbackManager.player.currentPosition
+    _isRecovering.value = true
+    scheduleRetry()
+}
     }
 
     private fun isNetworkError(error: PlaybackException) = when (error.errorCode) {
@@ -794,7 +796,6 @@ class PlayerViewModel @Inject constructor(
 
     private fun scheduleRetry() {
         retryJob?.cancel()
-        if (retryCount >= 5) return
         val delayMs = (Math.pow(2.0, retryCount.toDouble()) * 1000).toLong()
         retryCount++
         retryJob = viewModelScope.launch {
