@@ -44,7 +44,7 @@ class DownloadRepositoryImpl @Inject constructor(
         if (file.exists()) return@withContext entity
 
         // Resilience: Try fallback extensions for existing broken playlist downloads
-        val baseDir = context.getExternalFilesDir(null)
+        val baseDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
         val webmFile = File(baseDir, "$videoId.webm")
         val mp4File = File(baseDir, "$videoId.mp4")
 
@@ -78,12 +78,12 @@ class DownloadRepositoryImpl @Inject constructor(
         subtitleLanguage: String?
     ) {
         val extension = if (format?.contains("webm", ignoreCase = true) == true) "webm" else "mp4"
-        val filePath = File(context.getExternalFilesDir(null), "$videoId.$extension").absolutePath
+        val filePath = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "$videoId.$extension").absolutePath
         val subtitlePath = if (!subtitleUrl.isNullOrBlank()) {
             val lang = subtitleLanguage ?: "en"
             val (_, mimeType) = com.arslandaim.playtube.utils.CaptionTrackResolver.normalizeSubtitleUrl(subtitleUrl)
             val subExt = if (mimeType == androidx.media3.common.MimeTypes.APPLICATION_TTML) "ttml" else "vtt"
-            File(context.getExternalFilesDir(null), "${videoId}_$lang.$subExt").absolutePath
+            File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "${videoId}_$lang.$subExt").absolutePath
         } else null
 
         val entity = DownloadEntity(
@@ -306,7 +306,7 @@ class DownloadRepositoryImpl @Inject constructor(
             var file = File(entity.filePath)
             if (!file.exists()) {
                 // Task: Resilient fallback check for alternate extensions
-                val baseDir = context.getExternalFilesDir(null)
+                val baseDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
                 val webmFile = File(baseDir, "$videoId.webm")
                 val mp4File = File(baseDir, "$videoId.mp4")
                 
