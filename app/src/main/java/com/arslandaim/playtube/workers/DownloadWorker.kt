@@ -201,8 +201,8 @@ class DownloadWorker @AssistedInject constructor(
                 }
 
                 val bestAudio = compatibleStreams.filter { it.trackType == "ORIGINAL" }
-                    .maxByOrNull { it.quality.filter { c -> c.isDigit() }.toIntOrNull() ?: 0 }
-                    ?: compatibleStreams.maxByOrNull { it.quality.filter { c -> c.isDigit() }.toIntOrNull() ?: 0 }
+    .minByOrNull { kotlin.math.abs((it.quality.filter { c -> c.isDigit() }.toIntOrNull() ?: 0) - 128) }
+    ?: compatibleStreams.minByOrNull { kotlin.math.abs((it.quality.filter { c -> c.isDigit() }.toIntOrNull() ?: 0) - 128) }
                 
                 bestAudio?.url
             } else null
