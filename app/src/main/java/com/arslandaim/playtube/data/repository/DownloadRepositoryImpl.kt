@@ -322,7 +322,7 @@ class DownloadRepositoryImpl @Inject constructor(
             }
 
             val extension = if (format?.contains("webm", ignoreCase = true) == true) "webm" else if (format?.contains("m4a", ignoreCase = true) == true) "m4a" else "mp4"
-            val mimeType = if (extension == "webm") "video/webm" else "video/mp4"
+val mimeType = if (extension == "webm") "video/webm" else if (extension == "m4a") "audio/mp4" else "video/mp4"
             val displayName = "${entity.title}_${entity.videoId}.$extension"
 
             val contentValues = ContentValues().apply {
