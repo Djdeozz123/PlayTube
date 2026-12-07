@@ -78,7 +78,7 @@ class DownloadRepositoryImpl @Inject constructor(
         subtitleLanguage: String?
     ) {
         val safeTitle = title.replace(Regex("[\\\\/:*?\"<>|]"), "_").trim().take(100).ifBlank { videoId }
-        val extension = if (format?.contains("webm", ignoreCase = true) == true) "webm" else "mp4"
+        val extension = if (format?.contains("webm", ignoreCase = true) == true) "webm" else if (format?.contains("m4a", ignoreCase = true) == true) "m4a" else "mp4"
         val filePath = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "$safeTitle.$extension").absolutePath
         val subtitlePath = if (!subtitleUrl.isNullOrBlank()) {
             val lang = subtitleLanguage ?: "en"
@@ -321,7 +321,7 @@ class DownloadRepositoryImpl @Inject constructor(
                 downloadDao.updateDownload(entity.copy(filePath = file.absolutePath))
             }
 
-            val extension = if (entity.format?.contains("webm", ignoreCase = true) == true) "webm" else "mp4"
+            val extension = if (format?.contains("webm", ignoreCase = true) == true) "webm" else if (format?.contains("m4a", ignoreCase = true) == true) "m4a" else "mp4"
             val mimeType = if (extension == "webm") "video/webm" else "video/mp4"
             val displayName = "${entity.title}_${entity.videoId}.$extension"
 
