@@ -77,6 +77,7 @@ class DownloadRepositoryImpl @Inject constructor(
         subtitleUrl: String?,
         subtitleLanguage: String?
     ) {
+        val safeTitle = title.replace(Regex("[\\\\/:*?\"<>|]"), "_").trim().take(100).ifBlank { videoId }
         val extension = if (format?.contains("webm", ignoreCase = true) == true) "webm" else "mp4"
         val filePath = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "$videoId.$extension").absolutePath
         val subtitlePath = if (!subtitleUrl.isNullOrBlank()) {
