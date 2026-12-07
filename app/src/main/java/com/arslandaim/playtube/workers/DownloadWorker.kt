@@ -98,7 +98,7 @@ class DownloadWorker @AssistedInject constructor(
     format.contains("opus", ignoreCase = true) -> "opus"
     else -> "mp4"
 }
-                    val newFilePath = File(applicationContext.getExternalFilesDir(null), "$videoId.$extension").absolutePath
+                    val newFilePath = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "$videoId.$extension").absolutePath
                     
                     downloadDao.updateDownload(it.copy(
                         videoUrl = videoUrl,
@@ -135,7 +135,7 @@ class DownloadWorker @AssistedInject constructor(
     retryFormat.contains("opus", ignoreCase = true) -> "opus"
     else -> "mp4"
                     }
-                    val newFilePath = File(applicationContext.getExternalFilesDir(null), "$videoId.$extension").absolutePath
+                    val newFilePath = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "$videoId.$extension").absolutePath
                     
                     downloadDao.updateDownload(it.copy(
                         videoUrl = currentVideoUrl, 
