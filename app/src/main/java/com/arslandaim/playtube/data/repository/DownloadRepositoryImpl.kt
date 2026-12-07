@@ -320,7 +320,7 @@ else if (!mp4File.exists()) return@withContext Result.failure(Exception("File no
                 downloadDao.updateDownload(entity.copy(filePath = file.absolutePath))
             }
 
-            val extension = if (format?.contains("webm", ignoreCase = true) == true) "webm" else if (format?.contains("m4a", ignoreCase = true) == true) "m4a" else "mp4"
+            val extension = file.extension.ifEmpty { "mp4" }
 val mimeType = if (extension == "webm") "video/webm" else if (extension == "m4a") "audio/mp4" else "video/mp4"
             val displayName = "${entity.title}_${entity.videoId}.$extension"
 
