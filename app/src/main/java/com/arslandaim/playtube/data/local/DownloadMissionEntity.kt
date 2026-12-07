@@ -13,6 +13,7 @@ data class DownloadMissionEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val videoId: String,
     val title: String,
+    val thumbnailUrl: String? = null,
     val quality: String,
     val totalBytes: Long = 0,
     val downloadedBytes: Long = 0,
