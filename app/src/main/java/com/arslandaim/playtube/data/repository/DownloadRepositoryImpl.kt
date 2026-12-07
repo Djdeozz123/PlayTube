@@ -311,12 +311,10 @@ class DownloadRepositoryImpl @Inject constructor(
                 val webmFile = File(baseDir, "$videoId.webm")
                 val mp4File = File(baseDir, "$videoId.mp4")
                 val m4aFile = File(baseDir, "${entity.videoId}.m4a")
-                file = when {
-    webmFile.exists() -> webmFile
-    mp4File.exists() -> mp4File
-    m4aFile.exists() -> m4aFile
-    else -> return@withContext ...
-}
+                 file = mp4File
+if (webmFile.exists()) file = webmFile
+else if (m4aFile.exists()) file = m4aFile
+else if (!mp4File.exists()) return@withContext Result.failure(Exception("File not found"))
                 
                 // Sync the DB path if we found it elsewhere
                 downloadDao.updateDownload(entity.copy(filePath = file.absolutePath))
