@@ -333,7 +333,7 @@ val finalFile = File(Environment.getExternalStoragePublicDirectory(Environment.D
                 try {
                     val (normalizedSubUrl, mimeType) = com.arslandaim.playtube.utils.CaptionTrackResolver.normalizeSubtitleUrl(subtitleUrl)
                     val subExt = if (mimeType == androidx.media3.common.MimeTypes.APPLICATION_TTML) "ttml" else "vtt"
-                    val subtitleFile = File(applicationContext.getExternalFilesDir(null), "${videoId}_$subtitleLang.$subExt")
+                    val subtitleFile = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "${videoId}_$subtitleLang.$subExt")
                     downloadSubtitleFile(normalizedSubUrl, subtitleFile)
                     if (subtitleFile.exists() && subtitleFile.length() > 0) {
                         downloadDao.updateSubtitlePath(videoId, subtitleFile.absolutePath, subtitleLang)
