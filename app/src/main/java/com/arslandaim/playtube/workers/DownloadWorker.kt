@@ -91,7 +91,13 @@ class DownloadWorker @AssistedInject constructor(
                 
                 // Update DB with fetched metadata and correct file path extension
                 currentDownload?.let {
-                    val extension = if (format!!.contains("webm", ignoreCase = true)) "webm" else "mp4"
+                    val extension = when {
+    format.contains("m4a", ignoreCase = true) -> "m4a"
+    format.contains("webm", ignoreCase = true) -> "webm"
+    format.contains("mp3", ignoreCase = true) -> "mp3"
+    format.contains("opus", ignoreCase = true) -> "opus"
+    else -> "mp4"
+}
                     val newFilePath = File(applicationContext.getExternalFilesDir(null), "$videoId.$extension").absolutePath
                     
                     downloadDao.updateDownload(it.copy(
