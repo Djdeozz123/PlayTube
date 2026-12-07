@@ -236,7 +236,8 @@ class DownloadWorker @AssistedInject constructor(
         setForeground(createForegroundInfo(title, 0, videoId))
 
         val extension = if (format.contains("webm", ignoreCase = true)) "webm" else "mp4"
-        val finalFile = File(applicationContext.getExternalFilesDir(null), "$videoId.$extension")
+        val safeTitle = title.replace(Regex("[\\\\/:*?\"<>|]"), "_").trim().take(100).ifEmpty { videoId }
+val finalFile = File(applicationContext.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), "$safeTitle.$extension")
         val videoFile = File(applicationContext.cacheDir, "${videoId}_video.tmp")
         val audioFile = if (audioUrl != null) File(applicationContext.cacheDir, "${videoId}_audio.tmp") else null
 
