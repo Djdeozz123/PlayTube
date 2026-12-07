@@ -128,7 +128,13 @@ class DownloadWorker @AssistedInject constructor(
                 val retryFormat = metadata.format
                 
                 downloadDao.getDownloadById(videoId)?.let {
-                    val extension = if (retryFormat.contains("webm", ignoreCase = true)) "webm" else "mp4"
+                    val extension = when {
+    retryFormat.contains("m4a", ignoreCase = true) -> "m4a"
+    retryFormat.contains("webm", ignoreCase = true) -> "webm"
+    retryFormat.contains("mp3", ignoreCase = true) -> "mp3"
+    retryFormat.contains("opus", ignoreCase = true) -> "opus"
+    else -> "mp4"
+                    }
                     val newFilePath = File(applicationContext.getExternalFilesDir(null), "$videoId.$extension").absolutePath
                     
                     downloadDao.updateDownload(it.copy(
