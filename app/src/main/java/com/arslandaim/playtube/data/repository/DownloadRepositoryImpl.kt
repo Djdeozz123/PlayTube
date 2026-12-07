@@ -110,6 +110,7 @@ class DownloadRepositoryImpl @Inject constructor(
         val mission = DownloadMissionEntity(
             videoId = videoId,
             title = title,
+            thumbnailUrl = "https://i.ytimg.com/vi/$videoId/maxresdefault.jpg",
             quality = quality ?: "Unknown",
             videoUrl = url,
             audioUrl = audioUrl,
