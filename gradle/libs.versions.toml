@@ -31,7 +31,7 @@ mockk = "1.13.17"
 splashscreen = "1.0.1"
 material = "1.14.0"
 leakcanaryVersion = "1.0.0"
-isoparser = "1.1.22"
+
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
