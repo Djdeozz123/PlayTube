@@ -726,10 +726,29 @@ if (finalFile.exists() && finalFile.extension.equals("m4a", ignoreCase = true)) 
     }
 
     private fun embedThumbnailIntoM4a(audioFile: File, videoId: String) {
-    // Thumbnail se muestra en UI con Coil, no se incrusta en el archivo
-    // para evitar dependencia de mp4parser / FFmpegKit
-    return
-}
+    try {
+        val thumbUrl = "https://i.ytimg.com/vi/$videoId/maxresdefault.jpg"
+        val thumbFile = File(audioFile.parentFile, "$videoId-thumb.jpg")
+        java.net.URL(thumbUrl).openStream().use { input ->
+            thumbFile.outputStream().use { output -> input.copyTo(output) }
+        }
+        if (thumbFile.length() == 0L) return
+        val tempFile = File(audioFile.parentFile, "${audioFile.nameWithoutExtension}-tmp.m4a")
+        val session = com.arthenica.ffmpegkit.FFmpegKit.execute(
+            "-i \"${audioFile.absolutePath}\" -i \"${thumbFile.absolutePath}\" -map 0 -map 1 -c copy -disposition:v attached_pic -y \"${tempFile.absolutePath}\""
+        )
+        if (com.arthenica.ffmpegkit.ReturnCode.isSuccess(session.returnCode)) {
+            if (tempFile.exists() && tempFile.length() > 0) {
+                audioFile.delete()
+                tempFile.renameTo(audioFile)
+            }
+        }
+        thumbFile.delete()
+        tempFile.delete()
+    } catch (e: Exception) {
+        PTLog.d("DownloadWorker", "embedThumbnail FFmpeg failed: ${e.message}")
+    }
+    }
 
     private fun createForegroundInfo(title: String, progress: Int, videoId: String): ForegroundInfo {
         val id = "download_channel"
