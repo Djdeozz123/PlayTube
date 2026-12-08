@@ -30,8 +30,13 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import okhttp3.OkHttpClient
 import okhttp3.Request
-import com.arthenica.ffmpegkit.FFmpegKit
-import com.arthenica.ffmpegkit.ReturnCode
+import com.coremedia.iso.boxes.MetaBox
+import com.coremedia.iso.boxes.UserDataBox
+import com.coremedia.iso.boxes.apple.AppleCoverBox
+import com.googlecode.mp4parser.authoring.Movie
+import com.googlecode.mp4parser.authoring.MovieCreator
+import com.googlecode.mp4parser.authoring.builder.DefaultMp4Builder
+import java.io.FileOutputStream
 import java.io.File
 import java.io.IOException
 import java.net.SocketTimeoutException
