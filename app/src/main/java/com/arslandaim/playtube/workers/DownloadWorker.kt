@@ -735,11 +735,10 @@ if (finalFile.exists() && finalFile.extension.equals("m4a", ignoreCase = true)) 
         if (thumbFile.length() == 0L) return
         val audio = org.jaudiotagger.audio.AudioFileIO.read(audioFile)
         val tag = audio.tag ?: audio.createDefaultTag()
-        tag.deleteArtwork()
-        tag.setField(org.jaudiotagger.tag.FieldKey.COVER_ART, thumbFile.absolutePath)
+        
         // Jaudiotagger usa Artwork para m4a
         val artwork = org.jaudiotagger.tag.images.ArtworkFactory.createArtworkFromFile(thumbFile)
-        tag.deleteArtwork()
+        
         tag.addField(artwork)
         audio.tag = tag
         org.jaudiotagger.audio.AudioFileIO.write(audio)
