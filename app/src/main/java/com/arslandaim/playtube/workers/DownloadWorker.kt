@@ -30,12 +30,6 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import okhttp3.OkHttpClient
 import okhttp3.Request
-import com.coremedia.iso.boxes.MetaBox
-import com.coremedia.iso.boxes.UserDataBox
-import com.coremedia.iso.boxes.apple.AppleCoverBox
-import com.googlecode.mp4parser.authoring.Movie
-import com.googlecode.mp4parser.authoring.MovieCreator
-import com.googlecode.mp4parser.authoring.builder.DefaultMp4Builder
 import java.io.FileOutputStream
 import java.io.File
 import java.io.IOException
@@ -732,42 +726,9 @@ if (finalFile.exists() && finalFile.extension.equals("m4a", ignoreCase = true)) 
     }
 
     private fun embedThumbnailIntoM4a(audioFile: File, videoId: String) {
-    try {
-        val coverBytes = java.net.URL("https://i.ytimg.com/vi/$videoId/hqdefault.jpg").openStream().use { it.readBytes() }
-        if (coverBytes.isEmpty()) return
-        val movie: Movie = MovieCreator.build(audioFile.absolutePath)
-        val coverBox = AppleCoverBox()
-        coverBox.data = coverBytes
-        coverBox.dataType = 13
-        try {
-    val track = movie.tracks.firstOrNull()
-    var udta = track?.udta as? UserDataBox
-    if (udta == null) {
-        udta = UserDataBox()
-        track?.udta = udta
-    }
-    var metaBox = udta.boxes.firstOrNull { it is MetaBox } as? MetaBox
-    if (metaBox == null) {
-        metaBox = MetaBox()
-        udta.boxes.add(metaBox)
-    }
-    metaBox.boxes.add(coverBox)
-} catch (e: Exception) {
-    PTLog.d("DownloadWorker", "cover udta fail: ${e.message}")
-        }
-        val outFile = File(audioFile.parentFile, "temp_thumb_${videoId}.m4a")
-        val container = DefaultMp4Builder().build(movie)
-        FileOutputStream(outFile).use { fos -> container.writeContainer(fos.channel) }
-        if (outFile.exists() && outFile.length() > 0) {
-            audioFile.delete()
-            outFile.renameTo(audioFile)
-            PTLog.d("DownloadWorker", "Thumbnail embedded OK mp4parser")
-        } else {
-            outFile.delete()
-        }
-    } catch (e: Exception) {
-        PTLog.d("DownloadWorker", "embedThumbnail error: ${e.message}")
-    }
+    // Thumbnail se muestra en UI con Coil, no se incrusta en el archivo
+    // para evitar dependencia de mp4parser / FFmpegKit
+    return
 }
 
     private fun createForegroundInfo(title: String, progress: Int, videoId: String): ForegroundInfo {
