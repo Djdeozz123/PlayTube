@@ -727,12 +727,22 @@ if (finalFile.exists() && finalFile.extension.equals("m4a", ignoreCase = true)) 
 
     private fun embedThumbnailIntoM4a(audioFile: File, videoId: String) {
     try {
-        val thumbUrl = "https://i.ytimg.com/vi/$videoId/maxresdefault.jpg"
         val thumbFile = File(audioFile.parentFile, "$videoId-thumb.jpg")
-        java.net.URL(thumbUrl).openStream().use { input ->
+val urls = listOf(
+    "https://i.ytimg.com/vi/$videoId/maxresdefault.jpg",
+    "https://i.ytimg.com/vi/$videoId/sddefault.jpg",
+    "https://i.ytimg.com/vi/$videoId/hqdefault.jpg",
+    "https://i.ytimg.com/vi/$videoId/mqdefault.jpg"
+)
+for (u in urls) {
+    try {
+        java.net.URL(u).openStream().use { input ->
             thumbFile.outputStream().use { output -> input.copyTo(output) }
         }
-        if (thumbFile.length() == 0L) return
+        if (thumbFile.length() > 10000L) break
+    } catch (e: Exception) { continue }
+}
+if (thumbFile.length() < 10000L) return
         val audio = org.jaudiotagger.audio.AudioFileIO.read(audioFile)
         val tag = audio.tag ?: audio.createDefaultTag()
         
