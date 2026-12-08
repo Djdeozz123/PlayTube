@@ -102,7 +102,7 @@ dependencies {
 
     // NewPipe Extractor
     implementation(libs.newpipe.extractor)
-    implementation(libs.ffmpeg.kit.min)
+    implementation(libs.mp4parser)
     // OkHttp
     implementation(libs.okhttp)
     implementation(libs.errorproneAnnotations)
