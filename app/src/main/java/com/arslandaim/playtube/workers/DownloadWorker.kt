@@ -733,20 +733,19 @@ if (finalFile.exists() && finalFile.extension.equals("m4a", ignoreCase = true)) 
             thumbFile.outputStream().use { output -> input.copyTo(output) }
         }
         if (thumbFile.length() == 0L) return
-        val tempFile = File(audioFile.parentFile, "${audioFile.nameWithoutExtension}-tmp.m4a")
-        val session = com.arthenica.ffmpegkit.FFmpegKit.execute(
-            "-i \"${audioFile.absolutePath}\" -i \"${thumbFile.absolutePath}\" -map 0 -map 1 -c copy -disposition:v attached_pic -y \"${tempFile.absolutePath}\""
-        )
-        if (com.arthenica.ffmpegkit.ReturnCode.isSuccess(session.returnCode)) {
-            if (tempFile.exists() && tempFile.length() > 0) {
-                audioFile.delete()
-                tempFile.renameTo(audioFile)
-            }
-        }
+        val audio = org.jaudiotagger.audio.AudioFileIO.read(audioFile)
+        val tag = audio.tag ?: audio.createDefaultTag()
+        tag.deleteArtwork()
+        tag.setField(org.jaudiotagger.tag.FieldKey.COVER_ART, thumbFile.absolutePath)
+        // Jaudiotagger usa Artwork para m4a
+        val artwork = org.jaudiotagger.tag.images.ArtworkFactory.createArtworkFromFile(thumbFile)
+        tag.deleteArtwork()
+        tag.addField(artwork)
+        audio.tag = tag
+        org.jaudiotagger.audio.AudioFileIO.write(audio)
         thumbFile.delete()
-        tempFile.delete()
     } catch (e: Exception) {
-        PTLog.d("DownloadWorker", "embedThumbnail FFmpeg failed: ${e.message}")
+        PTLog.d("DownloadWorker", "embedThumbnail jaudiotagger failed: ${e.message}")
     }
     }
 
