@@ -333,7 +333,9 @@ val finalFile = File(Environment.getExternalStoragePublicDirectory(Environment.D
                     videoFile.copyTo(finalFile, overwrite = true)
                     videoFile.delete()
                 }
-                // Embed thumbnail for m4a
+                
+            }
+// Embed thumbnail for m4a
 if (finalFile.exists() && finalFile.extension.equals("m4a", ignoreCase = true)) {
     try {
         embedThumbnailIntoM4a(finalFile, videoId)
@@ -341,8 +343,6 @@ if (finalFile.exists() && finalFile.extension.equals("m4a", ignoreCase = true)) 
         PTLog.d("DownloadWorker", "Thumbnail embed failed: ${e.message}")
     }
 }
-            }
-
             // Download Subtitles if present
             if (!subtitleUrl.isNullOrBlank()) {
                 try {
