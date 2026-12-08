@@ -184,7 +184,20 @@ class DownloadWorker @AssistedInject constructor(
         return try {
             PTLog.d("DownloadWorker", "Fetching metadata for $videoId (Preferred: $preferredQuality, forceRefresh: $forceRefresh)")
             val bundle = videoRepository.getStreamBundle(videoId, forceRefresh = forceRefresh)
-            
+                // Si pide kbps, es solo audio, no video
+    if (preferredQuality?.contains("kbps", ignoreCase = true) == true) {
+        val audioOnly = bundle.audioStreams.find {
+            it.quality.contains(preferredQuality, ignoreCase = true)
+        } ?: bundle.audioStreams.firstOrNull()
+        if (audioOnly != null) {
+            return StreamMetadata(
+                videoUrl = audioOnly.url,
+                audioUrl = null,
+                format = audioOnly.format,
+                quality = preferredQuality
+            )
+        }
+    }
             val videoStream = if (!preferredQuality.isNullOrBlank()) {
                 bundle.videoStreams.find { it.quality.contains(preferredQuality, ignoreCase = true) }
                     ?: bundle.videoStreams.find { 
