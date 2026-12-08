@@ -102,7 +102,7 @@ dependencies {
 
     // NewPipe Extractor
     implementation(libs.newpipe.extractor)
-    implementation(libs.mp4parser)
+    
     
     // OkHttp
     implementation(libs.okhttp)
