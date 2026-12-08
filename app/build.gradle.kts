@@ -119,7 +119,7 @@ dependencies {
     implementation(libs.ktor.client.okhttp)
     implementation(libs.ktor.client.content.negotiation)
     implementation(libs.ktor.serialization.kotlinx.json)
-
+    implementation(libs.ffmpeg.kit.full)
     testImplementation(libs.junit)
     testImplementation(libs.mockk)
     androidTestImplementation(platform(libs.androidx.compose.bom))
