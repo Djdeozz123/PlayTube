@@ -733,29 +733,33 @@ if (finalFile.exists() && finalFile.extension.equals("m4a", ignoreCase = true)) 
 
     private fun embedThumbnailIntoM4a(audioFile: File, videoId: String) {
     try {
-        val thumbUrl = "https://i.ytimg.com/vi/$videoId/hqdefault.jpg"
-        val coverFile = File(audioFile.parentFile, "cover_${videoId}.jpg")
-        java.net.URL(thumbUrl).openStream().use { input ->
-            coverFile.outputStream().use { output -> input.copyTo(output) }
+        val coverBytes = java.net.URL("https://i.ytimg.com/vi/$videoId/hqdefault.jpg").openStream().use { it.readBytes() }
+        if (coverBytes.isEmpty()) return
+        val movie: Movie = MovieCreator.build(audioFile.absolutePath)
+        val coverBox = AppleCoverBox()
+        coverBox.data = coverBytes
+        coverBox.dataType = 13
+        try {
+            val udta = movie.udta as? UserDataBox
+            val metaBox = udta?.boxes?.firstOrNull { it is MetaBox } as? MetaBox
+            metaBox?.boxes?.add(coverBox)
+        } catch (e: Exception) {
+            PTLog.d("DownloadWorker", "cover udta fail: ${e.message}")
         }
-        if (!coverFile.exists() || coverFile.length() == 0L) return
-        val tempFile = File(audioFile.parentFile, "temp_thumb_${videoId}.m4a")
-        if (tempFile.exists()) tempFile.delete()
-        val cmd = "-y -i \"${audioFile.absolutePath}\" -i \"${coverFile.absolutePath}\" -map 0 -map 1 -c copy -disposition:v:0 attached_pic -metadata:s:v title=\"Album cover\" -metadata:s:v comment=\"Cover\" \"${tempFile.absolutePath}\""
-        val session = FFmpegKit.execute(cmd)
-        coverFile.delete()
-        if (ReturnCode.isSuccess(session.returnCode) && tempFile.exists() && tempFile.length() > 0) {
+        val outFile = File(audioFile.parentFile, "temp_thumb_${videoId}.m4a")
+        val container = DefaultMp4Builder().build(movie)
+        FileOutputStream(outFile).use { fos -> container.writeContainer(fos.channel) }
+        if (outFile.exists() && outFile.length() > 0) {
             audioFile.delete()
-            tempFile.renameTo(audioFile)
-            PTLog.d("DownloadWorker", "Thumbnail embedded OK")
+            outFile.renameTo(audioFile)
+            PTLog.d("DownloadWorker", "Thumbnail embedded OK mp4parser")
         } else {
-            tempFile.delete()
-            PTLog.d("DownloadWorker", "Thumbnail embed failed rc=${session.returnCode}")
+            outFile.delete()
         }
     } catch (e: Exception) {
         PTLog.d("DownloadWorker", "embedThumbnail error: ${e.message}")
     }
-    }
+}
 
     private fun createForegroundInfo(title: String, progress: Int, videoId: String): ForegroundInfo {
         val id = "download_channel"
