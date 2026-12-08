@@ -740,11 +740,20 @@ if (finalFile.exists() && finalFile.extension.equals("m4a", ignoreCase = true)) 
         coverBox.data = coverBytes
         coverBox.dataType = 13
         try {
-            val udta = movie.udta as? UserDataBox
-            val metaBox = udta?.boxes?.firstOrNull { it is MetaBox } as? MetaBox
-            metaBox?.boxes?.add(coverBox)
-        } catch (e: Exception) {
-            PTLog.d("DownloadWorker", "cover udta fail: ${e.message}")
+    val track = movie.tracks.firstOrNull()
+    var udta = track?.udta as? UserDataBox
+    if (udta == null) {
+        udta = UserDataBox()
+        track?.udta = udta
+    }
+    var metaBox = udta.boxes.firstOrNull { it is MetaBox } as? MetaBox
+    if (metaBox == null) {
+        metaBox = MetaBox()
+        udta.boxes.add(metaBox)
+    }
+    metaBox.boxes.add(coverBox)
+} catch (e: Exception) {
+    PTLog.d("DownloadWorker", "cover udta fail: ${e.message}")
         }
         val outFile = File(audioFile.parentFile, "temp_thumb_${videoId}.m4a")
         val container = DefaultMp4Builder().build(movie)
