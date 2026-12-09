@@ -749,8 +749,12 @@ val urls = listOf(
 )
 for (u in urls) {
     try {
-        java.net.URL(u).openStream().use { input ->
-            thumbFile.outputStream().use { output -> input.copyTo(output) }
+        val conn = java.net.URL(u).openConnection()
+conn.setRequestProperty("User-Agent", "Mozilla/5.0")
+conn.connectTimeout = 15000
+conn.readTimeout = 15000
+conn.getInputStream().use { input ->
+    thumbFile.outputStream().use { output -> input.copyTo(output) }
         }
         if (thumbFile.length() > 10000L) break
     } catch (e: Exception) { continue }
