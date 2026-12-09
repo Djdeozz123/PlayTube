@@ -406,6 +406,7 @@ class VideoDownloadService : Service() {
         videoId: String,
         preferredQuality: String?,
         preferredSubtitleLang: String? = null,
+        preferredFormat: String? = null,
         forceRefresh: Boolean = false
     ): StreamMetadata? {
         return try {
