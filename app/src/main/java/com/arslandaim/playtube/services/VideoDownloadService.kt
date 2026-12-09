@@ -101,8 +101,8 @@ class VideoDownloadService : Service() {
                 // Resolve Metadata if URLs are missing (common for playlist downloads or retries)
                 if (mission.videoUrl.isNullOrBlank() || (!mission.subtitleLanguage.isNullOrBlank() && mission.subtitleUrl.isNullOrBlank())) {
                     PTLog.d("VideoDownloadService", "Mission ${mission.videoId} missing URLs, resolving...")
-                    val metadata = fetchStreamMetadata(mission.videoId, mission.quality, mission.subtitleLanguage, forceRefresh = false)
-                        ?: fetchStreamMetadata(mission.videoId, mission.quality, mission.subtitleLanguage, forceRefresh = true)
+                    val metadata = fetchStreamMetadata(mission.videoId, mission.quality, mission.subtitleLanguage, mission.format, forceRefresh = false)
+    ?: fetchStreamMetadata(mission.videoId, mission.quality, mission.subtitleLanguage, mission.format, forceRefresh = true)
                     if (metadata != null) {
                         val resolvedExtension = if (metadata.format.contains("webm", ignoreCase = true)) "webm" else "mp4"
                         val newFilePath = File(getExternalFilesDir(null), "${mission.videoId}.$resolvedExtension").absolutePath
