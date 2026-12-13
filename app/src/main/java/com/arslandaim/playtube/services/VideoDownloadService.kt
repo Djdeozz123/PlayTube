@@ -358,6 +358,17 @@ class VideoDownloadService : Service() {
         
         videoFile.delete()
         audioFile.delete()
+        if (finalFile.extension.equals("m4a", ignoreCase = true)) {
+    updateNotification(missionId, "Embedding cover art...", 97)
+    com.arslandaim.playtube.utils.M4aCoverEmbedder.embedCoverFromUrl(
+        context = applicationContext,
+        client = okHttpClient,
+        m4aFile = finalFile,
+        thumbnailUrl = mission.thumbnailUrl,
+        videoId = mission.videoId
+    )
+        }
+        
 
         // 4. Download Subtitles if present
         if (!mission.subtitleUrl.isNullOrBlank() && !mission.subtitlePath.isNullOrBlank()) {
