@@ -432,7 +432,10 @@ class VideoDownloadService : Service() {
                     ?: bundle.subtitles.firstOrNull()
             } else null
             if (preferredQuality?.contains("kbps", ignoreCase = true) == true || preferredFormat?.contains("m4a", ignoreCase = true) == true || preferredFormat?.contains("mp3", ignoreCase = true) == true) {
-    val audioStream = bundle.audioStreams.find { it.quality.contains(preferredQuality, ignoreCase = true) }
+val audioStream = bundle.audioStreams.find {
+    preferredQuality != null && it.quality.contains(preferredQuality, ignoreCase = true)
+}
+
         ?: bundle.audioStreams.filter { it.format.contains("m4a", ignoreCase = true) }.maxByOrNull { it.quality.filter { c -> c.isDigit() }.toIntOrNull() ?: 0 }
         ?: bundle.audioStreams.firstOrNull()
     if (audioStream != null) {
